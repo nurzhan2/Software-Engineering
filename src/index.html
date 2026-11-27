@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Campus – Room Availability Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Smart Campus Room Availability Checker</h1>
+  <p class="sub">Code-based version · Room B-204 (fictional) · v1.2</p>
+  <div class="grid">
+    <form id="form" class="card" novalidate>
+      <label for="start">Start time</label>
+      <input id="start" name="start" type="datetime-local">
+      <label for="duration">Duration (minutes, 1–120)</label>
+      <input id="duration" name="duration" type="number" placeholder="60">
+      <label class="chk"><input id="blocked" name="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+      <button type="submit">Check availability</button>
+      <div id="result" class="result">Choose a time and press the button.</div>
+    </form>
+    <div class="card">
+      <strong>Existing bookings (read-only)</strong>
+      <ul id="bookings"></ul>
+    </div>
+  </div>
+</div>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

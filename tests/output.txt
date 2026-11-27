@@ -1,0 +1,10 @@
+PASS  T1  valid free interval      expected=OK           got=OK  "Available. The room is free for this time."
+PASS  T2  overlap with booking     expected=OVERLAP      got=OVERLAP  "Unavailable: overlaps "Algorithms lecture" (09:00-10:30)."
+PASS  T3  blocked room             expected=BLOCKED      got=BLOCKED  "Room is blocked (maintenance). Try another room."
+PASS  T4  duration = 0             expected=ERR_DURATION got=ERR_DURATION  "Duration must be from 1 to 120 minutes."
+PASS  T5  duration = 121           expected=ERR_DURATION got=ERR_DURATION  "Duration must be from 1 to 120 minutes."
+PASS  T6  past start time          expected=ERR_PAST     got=ERR_PAST  "Start time must be in the future."
+PASS  T7  adjacent 10:30-11:30     expected=OK           got=OK  "Available. The room is free for this time."
+PASS  T8  bookings unchanged      expected=unchanged    got=unchanged
+
+8/8 passed
