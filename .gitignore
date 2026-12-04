@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# generated / deps
+node_modules/
+coverage/
+dist/
+*.log
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.docx
