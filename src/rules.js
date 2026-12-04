@@ -14,8 +14,11 @@ function validate(input, now) {
   const dur = Number(input.duration);
   if (!input.start || isNaN(start)) return { code: "ERR_INPUT", msg: "Please choose a start date and time." };
   if (start <= now) return { code: "ERR_PAST", msg: "Start time must be in the future." };
-  if (!Number.isInteger(dur) || dur <= 0 || dur > MAX_MIN)
-    return { code: "ERR_DURATION", msg: `Duration must be from 1 to ${MAX_MIN} minutes.` };
+  if (!Number.isInteger(dur))
+    return { code: "ERR_DURATION", msg: `Enter the duration in whole minutes (1-${MAX_MIN}).` };
+  if (dur < 1) return { code: "ERR_DURATION", msg: "Duration must be at least 1 minute." };
+  if (dur > MAX_MIN)
+    return { code: "ERR_DURATION", msg: `Duration is too long: ${dur} minutes. Maximum is ${MAX_MIN} minutes.` };
   return null;
 }
 
