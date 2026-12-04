@@ -14,12 +14,16 @@ function validate(input, now) {
   const dur = Number(input.duration);
   if (!input.start || isNaN(start)) return { code: "ERR_INPUT", msg: "Please choose a start date and time." };
   if (start <= now) return { code: "ERR_PAST", msg: "Start time must be in the future." };
-  if (!Number.isInteger(dur) || dur <= 0 || dur > MAX_MIN)
-    return { code: "ERR_DURATION", msg: `Duration must be from 1 to ${MAX_MIN} minutes.` };
+  if (!Number.isInteger(dur))
+    return { code: "ERR_DURATION", msg: `Duration must be a whole number of minutes from 1 to ${MAX_MIN}.` };
+  if (dur < 1) return { code: "ERR_DURATION", msg: `Duration must be at least 1 minute. Use a whole number from 1 to ${MAX_MIN}.` };
+  if (dur > MAX_MIN)
+    return { code: "ERR_DURATION", msg: `Duration is too long: ${dur} minutes. Use a whole number from 1 to ${MAX_MIN}.` };
   return null;
 }
 
 function check(input, bookings = BOOKINGS, now = new Date()) {
+  // a bad request is reported before room state (blocked/overlap): the user fixes input first
   const err = validate(input, now);
   if (err) return { available: false, reason: err.code, message: err.msg };
 
